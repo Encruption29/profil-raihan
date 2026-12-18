@@ -30,7 +30,6 @@
     "nav.contact": "Contact",
 
     "theme.btn": "Toggle light/dark theme",
-    "lang.btn": "Switch language Indonesian/English",
     "menu.btnOpen": "Open navigation menu",
     "menu.btnClose": "Close navigation menu",
 
@@ -47,6 +46,7 @@
     "hero.stat.club": "1 Study Club",
 
     "marquee.aria": "Tools I work with",
+    "marquee.pause": "Pause skills animation",
 
     "about.label": "01 · About",
     "about.h2": "About Me",
@@ -180,8 +180,20 @@
     var lb = document.getElementById("lang-label");
     if (lb) lb.textContent = lang === "id" ? "EN" : "ID";
 
+    // Nama aksesibel tombol bahasa memuat teks terlihatnya (EN/ID) — WCAG 2.5.3
+    var langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.setAttribute(
+        "aria-label",
+        isEn ? "Switch to ID (Indonesian)" : "Ganti ke EN (bahasa Inggris)"
+      );
+    }
+
     var live = document.getElementById("live-status");
     if (live) live.textContent = isEn ? en["live.lang"] : "Bahasa diubah ke Indonesia";
+
+    // Kontrol stateful (menu, marquee) ikut memperbarui label aria-nya
+    document.dispatchEvent(new CustomEvent("langchange"));
   }
 
   function init() {

@@ -4,7 +4,7 @@
   Stack: Vite + Tailwind CSS v4 + JavaScript vanilla. Hasil build: dist/ (statis murni).
 
   CATATAN UNTUK PEMILIK:
-  - CV: public/assets/cv/cv-raihan.pdf masih placeholder — ganti dengan CV asli
+  - CV: public/assets/cv/cv-raihan.pdf adalah PDF asli milik pemilik (publik)
   - Mengubah teks? Cukup edit di halaman ini (src/lang.js hanya berisi terjemahan EN).
   - Meta CSP disuntik otomatis saat `npm run build` oleh vite.config.js
     (saat dev sengaja tanpa CSP agar HMR Vite bisa jalan).
@@ -129,6 +129,7 @@
             type="button"
             id="theme-toggle"
             aria-label="Ganti tema terang/gelap"
+            aria-pressed="false"
             data-i18n-aria="theme.btn"
             class="inline-flex size-11 touch-manipulation items-center justify-center rounded-full text-slate transition-[background-color,color] duration-150 hover:bg-surface hover:text-ink"
           >
@@ -144,8 +145,7 @@
           <button
             type="button"
             id="lang-toggle"
-            aria-label="Ganti bahasa Indonesia/Inggris"
-            data-i18n-aria="lang.btn"
+            aria-label="Ganti ke EN (bahasa Inggris)"
             class="inline-flex min-h-11 min-w-11 touch-manipulation items-center justify-center rounded-full px-2.5 text-[0.8125rem] font-bold tracking-[0.06em] text-slate transition-[background-color,color] duration-150 hover:bg-surface hover:text-ink"
           >
             <span id="lang-label" aria-hidden="true">EN</span>
@@ -256,15 +256,18 @@
           </div>
 
           <div class="hero-photo relative max-tab:order-first max-tab:justify-self-center" data-reveal data-reveal-delay="3">
-            <img
-              src="/assets/foto.png"
-              alt="Foto profil Raihan Andriyas Prama"
-              data-i18n-alt="hero.photoAlt"
-              width="1086"
-              height="1086"
-              fetchpriority="high"
-              class="relative z-[1] size-[clamp(168px,22vw,216px)] rounded-full border-[6px] border-canvas object-cover shadow-[var(--shadow-soft)] transition-[border-color,box-shadow] duration-300"
-            />
+            <picture class="block">
+              <source srcset="/assets/foto.webp" type="image/webp" />
+              <img
+                src="/assets/foto.png"
+                alt="Foto profil Raihan Andriyas Prama"
+                data-i18n-alt="hero.photoAlt"
+                width="512"
+                height="512"
+                fetchpriority="high"
+                class="relative z-[1] size-[clamp(168px,22vw,216px)] rounded-full border-[6px] border-canvas object-cover shadow-[var(--shadow-soft)] transition-[border-color,box-shadow] duration-300"
+              />
+            </picture>
           </div>
         </div>
       </section>
@@ -275,45 +278,62 @@
         aria-label="Perangkat yang saya pakai"
         data-i18n-aria="marquee.aria"
       >
-        <div class="marquee">
-          <div class="marquee-track">
-            <ul class="marquee-list">
-              <li>PHP</li>
-              <li>HTML &amp; CSS</li>
-              <li>JavaScript</li>
-              <li>Python</li>
-              <li>MySQL</li>
-              <li>Git &amp; GitHub</li>
-              <li>
-                Laravel
-                <span class="badge" data-i18n="skills.learning">sedang belajar</span>
-              </li>
-              <li>Figma</li>
-              <li>Canva</li>
-              <li>MS Word / Google Docs</li>
-              <li>Excel / Spreadsheet</li>
-              <li>PowerPoint / Slides</li>
-              <li data-i18n="skills.teamwork">Kerja tim</li>
-            </ul>
-            <ul class="marquee-list" aria-hidden="true">
-              <li>PHP</li>
-              <li>HTML &amp; CSS</li>
-              <li>JavaScript</li>
-              <li>Python</li>
-              <li>MySQL</li>
-              <li>Git &amp; GitHub</li>
-              <li>
-                Laravel
-                <span class="badge" data-i18n="skills.learning">sedang belajar</span>
-              </li>
-              <li>Figma</li>
-              <li>Canva</li>
-              <li>MS Word / Google Docs</li>
-              <li>Excel / Spreadsheet</li>
-              <li>PowerPoint / Slides</li>
-              <li data-i18n="skills.teamwork">Kerja tim</li>
-            </ul>
+        <div class="wrap flex items-center gap-3">
+          <div class="marquee min-w-0 flex-1" id="skills-marquee">
+            <div class="marquee-track">
+              <ul class="marquee-list">
+                <li>PHP</li>
+                <li>HTML &amp; CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>MySQL</li>
+                <li>Git &amp; GitHub</li>
+                <li>
+                  Laravel
+                  <span class="badge" data-i18n="skills.learning">sedang belajar</span>
+                </li>
+                <li>Figma</li>
+                <li>Canva</li>
+                <li>MS Word / Google Docs</li>
+                <li>Excel / Spreadsheet</li>
+                <li>PowerPoint / Slides</li>
+                <li data-i18n="skills.teamwork">Kerja tim</li>
+              </ul>
+              <ul class="marquee-list" aria-hidden="true">
+                <li>PHP</li>
+                <li>HTML &amp; CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>MySQL</li>
+                <li>Git &amp; GitHub</li>
+                <li>
+                  Laravel
+                  <span class="badge" data-i18n="skills.learning">sedang belajar</span>
+                </li>
+                <li>Figma</li>
+                <li>Canva</li>
+                <li>MS Word / Google Docs</li>
+                <li>Excel / Spreadsheet</li>
+                <li>PowerPoint / Slides</li>
+                <li data-i18n="skills.teamwork">Kerja tim</li>
+              </ul>
+            </div>
           </div>
+          <button
+            type="button"
+            id="marquee-toggle"
+            aria-controls="skills-marquee"
+            aria-label="Jeda animasi keahlian"
+            data-i18n-aria="marquee.pause"
+            class="marquee-toggle inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-hairline bg-canvas text-slate transition-[background-color,color,border-color] duration-150 hover:bg-surface hover:text-ink"
+          >
+            <svg class="icon ico-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5v14M15 5v14" />
+            </svg>
+            <svg class="icon ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 5 11 7-11 7Z" />
+            </svg>
+          </button>
         </div>
       </aside>
 
@@ -647,7 +667,7 @@
             target="_blank"
             rel="noopener noreferrer"
             data-i18n="footer.code"
-            class="text-link inline-block min-h-6 hover:underline hover:underline-offset-[3px]"
+            class="inline-flex min-h-11 touch-manipulation items-center text-link hover:underline hover:underline-offset-[3px]"
             >Kode sumber</a
           >
         </p>

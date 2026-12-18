@@ -23,6 +23,10 @@
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
 
+    // Status tombol tema untuk pembaca layar (pressed = tema gelap aktif)
+    var toggle = document.getElementById("theme-toggle");
+    if (toggle) toggle.setAttribute("aria-pressed", String(theme === "dark"));
+
     // Warna UI browser (bilah atas ponsel) ikut tema yang dipilih
     var color = theme === "dark" ? "#191919" : "#ffffff";
     var metas = document.querySelectorAll('meta[name="theme-color"]');
@@ -48,6 +52,7 @@
   function initToggle() {
     var btn = document.getElementById("theme-toggle");
     if (!btn) return;
+    btn.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
     btn.addEventListener("click", function () {
       theme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(theme);

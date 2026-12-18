@@ -28,10 +28,20 @@ import "./lang.js";
     progress.style.transform = "scaleX(" + ratio + ")";
   }
 
-  function onScroll() {
+  // Scroll di-throttle ke satu update per frame (hemat kerja main thread)
+  var scrollTicking = false;
+
+  function updateScrollUI() {
+    scrollTicking = false;
     if (header) header.classList.toggle("scrolled", window.scrollY > 8);
     updateProgress();
     if (toTop) toTop.classList.toggle("show", window.scrollY > 600);
+  }
+
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateScrollUI);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -55,16 +65,21 @@ import "./lang.js";
     return toggle && toggle.getAttribute("aria-expanded") === "true";
   }
 
+  function isEnglish() {
+    return d.documentElement.lang === "en";
+  }
+
+  function menuLabel(open) {
+    var en = isEnglish();
+    if (open) return en ? "Close navigation menu" : "Tutup menu navigasi";
+    return en ? "Open navigation menu" : "Buka menu navigasi";
+  }
+
   function setMenu(open) {
     if (!toggle || !nav) return;
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    var en = document.documentElement.lang === "en";
-    toggle.setAttribute(
-      "aria-label",
-      open ? (en ? "Close navigation menu" : "Tutup menu navigasi")
-           : (en ? "Open navigation menu" : "Buka menu navigasi")
-    );
+    toggle.setAttribute("aria-label", menuLabel(open));
   }
 
   if (toggle && nav) {
@@ -72,9 +87,34 @@ import "./lang.js";
       setMenu(!isOpen());
     });
 
+    // Tab dari tombol menu yang terbuka → langsung masuk ke tautan pertama
+    toggle.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || e.shiftKey || !isOpen()) return;
+      var first = nav.querySelector("a");
+      if (!first) return;
+      e.preventDefault();
+      first.focus();
+    });
+
     // Klik link di dalam menu → tutup menu
     nav.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest("a")) setMenu(false);
+    });
+
+    // Fokus keluar dari area menu/tombol → tutup menu
+    function closeOnFocusOut(e) {
+      if (!isOpen()) return;
+      var next = e.relatedTarget;
+      if (next && !nav.contains(next) && next !== toggle) setMenu(false);
+    }
+    nav.addEventListener("focusout", closeOnFocusOut);
+    toggle.addEventListener("focusout", closeOnFocusOut);
+
+    // Klik di luar menu → tutup menu
+    d.addEventListener("click", function (e) {
+      if (!isOpen()) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      setMenu(false);
     });
 
     // Escape → tutup menu dan kembalikan fokus ke tombol
@@ -93,6 +133,38 @@ import "./lang.js";
     if (mq.addEventListener) mq.addEventListener("change", onChange);
     else if (mq.addListener) mq.addListener(onChange);
   }
+
+  /* ---------- Marquee: tombol jeda/putar (WCAG 2.2.2) ---------- */
+  var marquee = d.getElementById("skills-marquee");
+  var marqueeBtn = d.getElementById("marquee-toggle");
+  var marqueePaused = false;
+
+  function syncMarquee() {
+    if (!marquee || !marqueeBtn) return;
+    var en = isEnglish();
+    marquee.classList.toggle("is-paused", marqueePaused);
+    marqueeBtn.classList.toggle("is-paused", marqueePaused);
+    marqueeBtn.setAttribute(
+      "aria-label",
+      marqueePaused
+        ? (en ? "Play skills animation" : "Jalankan animasi keahlian")
+        : (en ? "Pause skills animation" : "Jeda animasi keahlian")
+    );
+  }
+
+  if (marquee && marqueeBtn) {
+    marqueeBtn.addEventListener("click", function () {
+      marqueePaused = !marqueePaused;
+      syncMarquee();
+    });
+    syncMarquee();
+  }
+
+  // Label kontrol stateful mengikuti bahasa aktif (dipicu lang.js)
+  d.addEventListener("langchange", function () {
+    if (toggle) toggle.setAttribute("aria-label", menuLabel(isOpen()));
+    syncMarquee();
+  });
 
   /* ---------- Tautan nav aktif mengikuti section di tengah layar ---------- */
   var links = Array.prototype.slice.call(d.querySelectorAll('.nav-list a[href^="#"]'));

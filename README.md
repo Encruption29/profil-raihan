@@ -10,8 +10,9 @@ situs statis murni, tanpa resource pihak ketiga.
 - 🌌 **Latar berlapis**: grid blueprint + noise halus (fixed) → sapuan tint
   per-section → blob aurora yang "bernafas" di hero
 - 🧱 **Bento grid** keahlian/projek, **timeline** pendidikan, strip statistik hero
-- ✨ Interaksi: progres baca, marquee chips, kilau kartu projek, tombol ke atas
-  (semua animasi hanya `transform`/`opacity` dan hormat `prefers-reduced-motion`)
+- ✨ Interaksi: progres baca, marquee chips (bisa dijeda), kilau kartu projek,
+  tombol ke atas (semua animasi hanya `transform`/`opacity` dan hormat
+  `prefers-reduced-motion`)
 - 🌙 **Dark/Light mode** dengan toggle (tersimpan di `localStorage`, ikut preferensi OS)
 - 🌐 **Bilingual ID/EN** dengan toggle (deteksi bahasa browser otomatis)
 - ♿ Aksesibel: keyboard penuh, skip link, kontras, `prefers-reduced-motion`
@@ -31,11 +32,13 @@ profil-raihan/
 │   └── main.js         ← entry: import CSS + interaksi halaman
 ├── public/             ← file statis, disalin apa adanya ke dist/
 │   ├── assets/
-│   │   ├── foto.png    ← foto profil (512×512, dioptimasi)
+│   │   ├── foto.webp   ← foto profil utama (512×512, WebP ±20 KB)
+│   │   ├── foto.png    ← fallback browser lama + og:image (512×512)
 │   │   ├── favicon.svg
 │   │   ├── noise.png   ← tekstur noise untuk latar (aset sendiri, alpha rendah)
 │   │   └── cv/cv-raihan.pdf  ← CV asli (ganti file PDF-nya langsung)
-│   └── js/theme.js     ← tema anti-kedip (sinkron di <head>, tidak dibundel)
+│   ├── js/theme.js     ← tema anti-kedip (sinkron di <head>, tidak dibundel)
+│   └── robots.txt      ← izin crawler (SEO)
 ├── vercel.json         ← buildCommand + header keamanan (deploy Vercel)
 ├── AGENTS.md           ← panduan konvensi proyek (untuk AI coding agent)
 └── README.md

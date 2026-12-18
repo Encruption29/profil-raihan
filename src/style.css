@@ -61,14 +61,14 @@
   --ink: #1a1a1a;
   --charcoal: #37352f;
   --slate: #5d5b54;
-  --steel: #787671;
+  --steel: #6b6964;
   --muted: #a4a097;
 
   /* Aksi & tautan (light) */
   --primary: #5645d4;
   --primary-hover: #4534b3;
   --on-primary: #ffffff;
-  --link: #0075de;
+  --link: #006bcf;
   --focus: #5645d4;
 
   /* Tint Notion (light) — bg + teksnya */
@@ -124,7 +124,7 @@
   --ink: #f0efec;
   --charcoal: #d6d4cd;
   --slate: #b3b1a8;
-  --steel: #8f8d85;
+  --steel: #9a9890;
   --muted: #6c6a63;
 
   --primary: #5645d4;
@@ -316,31 +316,31 @@
     background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   }
 
-  /* Dua blob aurora besar di belakang hero — blur statis,
-     hanya transform yang dianimasikan (sangat pelan, arah bergantian) */
+  /* Dua blob aurora besar di belakang hero — gradien radial yang memudar
+     sampai transparan sebelum tepi kotaknya (tanpa filter blur, hemat GPU
+     di perangkat kelas bawah); hanya transform yang dianimasikan (pelan). */
   .hero-bg::before,
   .hero-bg::after {
     content: "";
     position: absolute;
-    border-radius: 50%;
-    filter: blur(64px);
+    pointer-events: none;
   }
 
   .hero-bg::before {
-    top: -140px;
-    right: -100px;
-    width: 440px;
-    height: 440px;
-    background: radial-gradient(circle at 32% 32%, var(--blob-1), transparent 70%);
+    top: -400px;
+    right: -200px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle closest-side, var(--blob-1), transparent 100%);
     animation: blob-drift-a 26s ease-in-out infinite alternate;
   }
 
   .hero-bg::after {
-    bottom: -160px;
-    left: -80px;
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(circle at 62% 38%, var(--blob-2), transparent 70%);
+    bottom: -70px;
+    left: -100px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle closest-side, var(--blob-2), transparent 100%);
     animation: blob-drift-b 34s ease-in-out infinite alternate;
   }
 
@@ -508,8 +508,22 @@
   }
 
   .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
+  .marquee:focus-within .marquee-track,
+  .marquee.is-paused .marquee-track {
     animation-play-state: paused;
+  }
+
+  /* Tombol jeda animasi marquee: ikon ganti mengikuti state .is-paused */
+  .marquee-toggle .ico-play {
+    display: none;
+  }
+
+  .marquee-toggle.is-paused .ico-pause {
+    display: none;
+  }
+
+  .marquee-toggle.is-paused .ico-play {
+    display: block;
   }
 
   /* Garis progres baca — scaleX digerakkan JS (terkait scroll) */
@@ -792,6 +806,13 @@
   opacity: 1;
   transform: translateY(0);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+/* Gerak dikurangi → marquee sudah diam, tombol jeda tidak perlu tampil */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
 }
 
 /* Reveal: hanya transform + opacity, aktif hanya jika JS jalan
