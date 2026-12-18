@@ -160,10 +160,126 @@ import "./lang.js";
     syncMarquee();
   }
 
+  /* ---------- Salin email (Clipboard API + fallback) ---------- */
+  var copyBtn = d.getElementById("copy-email");
+  var copyLabel = copyBtn ? copyBtn.querySelector("[data-copy-label]") : null;
+  var copyStatus = d.getElementById("copy-status");
+  var copyState = "idle";
+  var copyTimer = null;
+  var copyAnnounceTimer = null;
+
+  var copyTexts = {
+    idle: {
+      id: ["Salin", "Salin alamat email"],
+      en: ["Copy", "Copy email address"],
+    },
+    copied: {
+      id: ["Tersalin", "Tersalin — salin alamat email lagi"],
+      en: ["Copied", "Copied — copy email address again"],
+    },
+    failed: {
+      id: ["Gagal", "Gagal menyalin — coba lagi atau salin manual"],
+      en: ["Failed", "Failed to copy — try again or copy manually"],
+    },
+  };
+
+  function copyEmailValue() {
+    var card = copyBtn && copyBtn.closest ? copyBtn.closest(".contact-card") : null;
+    var link = card ? card.querySelector('a[href^="mailto:"]') : null;
+    var href = link ? link.getAttribute("href") : "";
+    return href && href.indexOf("mailto:") === 0 ? href.slice(7) : "";
+  }
+
+  function applyCopyState(state) {
+    if (!copyBtn) return;
+    copyState = state;
+    var pair = copyTexts[state][isEnglish() ? "en" : "id"];
+    copyBtn.classList.toggle("is-copied", state === "copied");
+    copyBtn.classList.toggle("is-failed", state === "failed");
+    if (copyLabel) copyLabel.textContent = pair[0];
+    copyBtn.setAttribute("aria-label", pair[1]);
+  }
+
+  function announceCopy(state) {
+    if (!copyStatus) return;
+    var en = isEnglish();
+    var message =
+      state === "copied"
+        ? (en ? "Email address copied to clipboard." : "Alamat email disalin ke clipboard.")
+        : (en
+            ? "Could not copy automatically. Select the email address and copy it manually."
+            : "Gagal menyalin otomatis. Pilih alamat email lalu salin secara manual.");
+    if (copyAnnounceTimer) window.clearTimeout(copyAnnounceTimer);
+    copyStatus.textContent = "";
+    copyAnnounceTimer = window.setTimeout(function () {
+      copyStatus.textContent = message;
+      copyAnnounceTimer = null;
+    }, 40);
+  }
+
+  function legacyCopy(text) {
+    var area = d.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.className = "clipboard-helper";
+    d.body.appendChild(area);
+    var ok = false;
+    try {
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      ok = d.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    d.body.removeChild(area);
+    // Kembalikan fokus ke tombol agar pengguna keyboard tidak kehilangan posisi
+    if (copyBtn && copyBtn.focus) copyBtn.focus({ preventScroll: true });
+    return ok;
+  }
+
+  function finishCopy(ok) {
+    var state = ok ? "copied" : "failed";
+    applyCopyState(state);
+    announceCopy(state);
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(function () {
+      copyTimer = null;
+      applyCopyState("idle");
+    }, 2200);
+  }
+
+  if (copyBtn) {
+    applyCopyState("idle");
+    copyBtn.addEventListener("click", function () {
+      var email = copyEmailValue();
+      if (!email) {
+        finishCopy(false);
+        return;
+      }
+      if (
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function" &&
+        window.isSecureContext
+      ) {
+        navigator.clipboard.writeText(email).then(
+          function () {
+            finishCopy(true);
+          },
+          function () {
+            finishCopy(legacyCopy(email));
+          }
+        );
+      } else {
+        finishCopy(legacyCopy(email));
+      }
+    });
+  }
+
   // Label kontrol stateful mengikuti bahasa aktif (dipicu lang.js)
   d.addEventListener("langchange", function () {
     if (toggle) toggle.setAttribute("aria-label", menuLabel(isOpen()));
     syncMarquee();
+    applyCopyState(copyState);
   });
 
   /* ---------- Tautan nav aktif mengikuti section di tengah layar ---------- */

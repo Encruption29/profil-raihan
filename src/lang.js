@@ -95,6 +95,8 @@
     "contact.email.label": "Email",
     "contact.ig.label": "Instagram",
     "contact.gh.label": "GitHub",
+    "contact.copy": "Copy",
+    "contact.copy.aria": "Copy email address",
 
     "footer.rights": "© 2026 Raihan Andriyas Prama",
     "footer.built": "Built with Vite & Tailwind CSS",

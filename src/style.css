@@ -738,6 +738,44 @@
     background: var(--tint-sky-bg);
   }
 
+  /* Nilai kontak panjang (email/URL) — boleh patah di mana saja agar teks
+     tetap di dalam kartu pada kolom sempit (mis. grid 3 kolom di tablet) */
+  .contact-value {
+    overflow-wrap: anywhere;
+  }
+
+  /* Tombol salin email — ikon polos mengikuti warna teks (bukan bulatan ikon
+     kontak), ikon salin default dan ganti centang saat berhasil */
+  .copy-email .icon {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .copy-email .ico-check {
+    display: none;
+  }
+
+  .copy-email.is-copied .ico-copy {
+    display: none;
+  }
+
+  .copy-email.is-copied .ico-check {
+    display: block;
+  }
+
+  /* Teksarea bantu fallback execCommand("copy") — tak terlihat di layar */
+  .clipboard-helper {
+    position: fixed;
+    top: 0;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   /* Footer ber-mark */
   .footer-mark {
     display: grid;
@@ -806,6 +844,17 @@
   opacity: 1;
   transform: translateY(0);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+/* Tombol salin email — umpan balik visual sukses/gagal (token tema) */
+.copy-email.is-copied {
+  color: var(--tint-mint-ink);
+  background: var(--tint-mint-bg);
+}
+
+.copy-email.is-failed {
+  color: var(--tint-rose-ink);
+  background: var(--tint-rose-bg);
 }
 
 /* Gerak dikurangi → marquee sudah diam, tombol jeda tidak perlu tampil */

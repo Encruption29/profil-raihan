@@ -11,8 +11,8 @@ situs statis murni, tanpa resource pihak ketiga.
   per-section → blob aurora yang "bernafas" di hero
 - 🧱 **Bento grid** keahlian/projek, **timeline** pendidikan, strip statistik hero
 - ✨ Interaksi: progres baca, marquee chips (bisa dijeda), kilau kartu projek,
-  tombol ke atas (semua animasi hanya `transform`/`opacity` dan hormat
-  `prefers-reduced-motion`)
+  tombol **Salin email** (Clipboard API + fallback), tombol ke atas (semua
+  animasi hanya `transform`/`opacity` dan hormat `prefers-reduced-motion`)
 - 🌙 **Dark/Light mode** dengan toggle (tersimpan di `localStorage`, ikut preferensi OS)
 - 🌐 **Bilingual ID/EN** dengan toggle (deteksi bahasa browser otomatis)
 - ♿ Aksesibel: keyboard penuh, skip link, kontras, `prefers-reduced-motion`
@@ -88,8 +88,9 @@ CV asli ada di `public/assets/cv/cv-raihan.pdf`. Cara menggantinya:
 
 Situs statis murni: tanpa backend, tanpa database, tanpa form. Lapisan yang dipasang:
 
-- **CSP ketat** — `default-src 'none'`; semua aset hanya dari domain sendiri.
-  Meta CSP disuntik otomatis saat build oleh `vite.config.js` + header di `vercel.json`.
+- **CSP ketat** — `default-src 'none'`; semua aset & koneksi hanya dari domain sendiri
+  (`connect-src 'self'`). Meta CSP disuntik otomatis saat build oleh `vite.config.js`
+  + header di `vercel.json`.
   ⚠️ Keduanya harus sama isinya — ubah di dua tempat bila perlu.
 - **Header keamanan** — `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy`, HSTS

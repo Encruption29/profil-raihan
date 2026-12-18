@@ -597,21 +597,43 @@
             dihubungi lewat:
           </p>
 
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
           <div class="grid gap-5 tab:grid-cols-3">
-            <a
-              class="contact-card flex touch-manipulation items-center gap-3.5 rounded-xl border border-hairline bg-canvas px-[22px] py-5 text-inherit transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-hairline-strong hover:shadow-[var(--shadow-soft)]"
-              href="mailto:raihanandriyasprama902@gmail.com"
+            <div
+              class="contact-card flex min-w-0 rounded-xl border border-hairline bg-canvas text-inherit transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-hairline-strong hover:shadow-[var(--shadow-soft)] focus-within:border-hairline-strong focus-within:shadow-[var(--shadow-soft)]"
               data-reveal
             >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              <span class="grid min-w-0 gap-0.5">
-                <span class="text-[0.8125rem] text-steel" data-i18n="contact.email.label">Email</span>
-                <span class="break-words text-[0.9375rem] font-semibold text-charcoal" translate="no">raihanandriyasprama902@<wbr />gmail.com</span>
-              </span>
-            </a>
+              <a
+                class="flex min-w-0 flex-1 touch-manipulation items-center gap-3.5 rounded-l-xl py-5 pl-[22px] pr-1.5 text-inherit"
+                href="mailto:raihanandriyasprama902@gmail.com"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                <span class="grid min-w-0 gap-0.5">
+                  <span class="text-[0.8125rem] text-steel" data-i18n="contact.email.label">Email</span>
+                  <span class="contact-value text-[0.9375rem] font-semibold text-charcoal" translate="no">raihanandriyasprama902@<wbr />gmail.com</span>
+                </span>
+              </a>
+              <button
+                type="button"
+                id="copy-email"
+                aria-label="Salin alamat email"
+                data-i18n-aria="contact.copy.aria"
+                class="copy-email inline-flex w-14 shrink-0 touch-manipulation flex-col items-center justify-center gap-1 rounded-r-xl border-l border-hairline text-slate transition-[background-color,color] duration-150 hover:bg-surface hover:text-ink lg:w-[60px]"
+              >
+                <svg class="icon ico-copy size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon ico-check size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                <span class="text-[0.6875rem] font-semibold leading-none" data-i18n="contact.copy" data-copy-label>Salin</span>
+              </button>
+            </div>
 
             <a
               class="contact-card ico-rose flex touch-manipulation items-center gap-3.5 rounded-xl border border-hairline bg-canvas px-[22px] py-5 text-inherit transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-hairline-strong hover:shadow-[var(--shadow-soft)]"
@@ -627,7 +649,7 @@
               </svg>
               <span class="grid min-w-0 gap-0.5">
                 <span class="text-[0.8125rem] text-steel" data-i18n="contact.ig.label">Instagram</span>
-                <span class="break-words text-[0.9375rem] font-semibold text-charcoal" translate="no">@encruption29</span>
+                <span class="contact-value text-[0.9375rem] font-semibold text-charcoal" translate="no">@encruption29</span>
               </span>
             </a>
 
@@ -643,7 +665,7 @@
               </svg>
               <span class="grid min-w-0 gap-0.5">
                 <span class="text-[0.8125rem] text-steel" data-i18n="contact.gh.label">GitHub</span>
-                <span class="break-words text-[0.9375rem] font-semibold text-charcoal" translate="no">github.com/Encruption29</span>
+                <span class="contact-value text-[0.9375rem] font-semibold text-charcoal" translate="no">github.com/<wbr />Encruption29</span>
               </span>
             </a>
           </div>
